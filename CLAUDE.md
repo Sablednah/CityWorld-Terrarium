@@ -9,7 +9,7 @@ GPL-3); the bundled data is CC BY 4.0 and must stay credited (README, mods.toml 
 | Mod id | `cityworld_terrarium`, package `com.sablednah.cityworldterrarium` |
 | Lines | `main` = 1.21.11, `mc1.21.1` = 1.21.1 — where Terrarium Expanded exists (NeoForge, Java 21) |
 | Needs | CityWorld 7.5+ (`api.CitySettlements`, `api.CustomizeRows`, settings `addons`); Terrarium optional |
-| CurseForge | "CityWorld: Terrarium Compatibility" (the owner made the project, 2026-12-08) |
+| CurseForge | project **1862339**, slug `cityworld-terrarium-compat` (owner made it 2026-12-08; the first slug looped in a redirect). Upload: `.github/workflows/curseforge.yml` on a GitHub release (secret `CURSEFORGE_TOKEN`, variable `CURSEFORGE_PROJECT_ID`), `scripts/curseforge-upload.sh` (CityWorld ReForged + Terrarium Expanded `terrarium-expanded`, 1523154, both required on CF). Page text: `CURSEFORGE.md` |
 
 ## How it works
 
