@@ -10,8 +10,9 @@ the file for your version.
 
 ## Setting it up
 
-1. On the Create World screen pick a CityWorld world type and press **Customize**.
-2. Under **Land**, choose vanilla terrain, and set **Terrain from** to Terrarium Expanded's Earth.
+1. On the Create World screen pick a CityWorld world type (Modern, Apocalypse, Classic, Destroyed or Sparse) and press
+   **Customize**.
+2. Set **Land** to **Vanilla, cities apart**, and **Terrain from** to Terrarium Expanded's Earth.
 3. Under **Real-world places (Terrarium)**, pick which places become cities with **Real towns**.
 
 That is all. On a server, a new Terrarium world with CityWorld gets "Cities and towns" without any setting.

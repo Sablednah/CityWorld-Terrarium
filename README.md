@@ -3,7 +3,7 @@
 An add-on for [CityWorld ReForged](https://github.com/Sablednah/CityWorld-ReForged) that puts CityWorld's cities
 where the real world's are, on [Terrarium Expanded](https://github.com/intplex/terrarium-expanded)'s Earth.
 
-With CityWorld's **vanilla-land** mode following Terrarium's Earth (Customize → Land: vanilla terrain, Terrain from:
+With CityWorld's **vanilla-land** mode following Terrarium's Earth (Customize → Land: Vanilla, cities apart; Terrain from:
 Terrarium Expanded's Earth), CityWorld normally rolls one city per city spacing wherever the ground suits it. With
 this add-on, each spacing's city goes to its **biggest real town** instead:
 
