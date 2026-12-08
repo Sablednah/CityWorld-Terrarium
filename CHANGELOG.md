@@ -1,0 +1,13 @@
+# Changelog
+
+## 1.0.0 (unreleased)
+
+- First release. On Terrarium Expanded's Earth, with CityWorld's land following it, each city spacing's city goes to
+  its biggest real town: centred on the town's densest ground, sized to the town and its suburbs, and its districts
+  dealt by what is there (towers at an urban centre, offices and shops in dense town, houses in suburbs).
+- Customize row **Real towns** under **Real-world places (Terrarium)**: cities and towns (default), down to villages,
+  big cities only, off. Settings key `addons.cityworld_terrarium.cities` (`towns`, `villages`, `cities`, `off`); a new
+  world without it gets `towns`, a world made before this add-on keeps its cities.
+- Data: GHS-SMOD R2023A (epoch 2025, 1 km), European Commission JRC, CC BY 4.0, bundled (3 MB); nothing downloaded.
+  Our projection is checked against Terrarium's own once per world and a mismatch is logged.
+- Needs CityWorld 7.5. Minecraft 1.21.11 and 1.21.1 (NeoForge).

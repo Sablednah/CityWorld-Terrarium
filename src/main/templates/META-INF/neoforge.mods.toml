@@ -1,0 +1,46 @@
+# CityWorld: Terrarium — neoforge.mods.toml (values are expanded from gradle.properties at build time).
+# EDIT THIS TEMPLATE, never the generated copy under build/.
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/Sablednah/CityWorld-Terrarium/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+authors="${mod_authors}"
+credits="Settlement data: GHS-SMOD R2023A, Global Human Settlement Layer, European Commission Joint Research Centre (CC BY 4.0). Terrarium Expanded by intplex."
+description='''
+${mod_description}
+'''
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+# The settlement map and the Customize rows: CityWorld's api.CitySettlements and api.CustomizeRows.
+[[dependencies.${mod_id}]]
+    modId="cityworld"
+    type="required"
+    versionRange="${cityworld_version_range}"
+    ordering="AFTER"
+    side="BOTH"
+
+# The Earth this reads: without it, nothing to do (no error).
+[[dependencies.${mod_id}]]
+    modId="terrarium_expanded"
+    type="optional"
+    versionRange="[0,)"
+    ordering="NONE"
+    side="BOTH"
