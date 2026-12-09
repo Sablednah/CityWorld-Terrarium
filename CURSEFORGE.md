@@ -27,8 +27,9 @@ CityWorld places one city in each patch of land the size of its city spacing. Wi
 - **Where:** on the town's densest ground, so a capital's towers stand on its real centre and not its edge.
 - **How big:** as wide as the town and its suburbs. At Terrarium's higher zooms, a big city spreads across
   several districts and a market town is one.
-- **What it is called:** the real name. London is London, Tokyo is Tokyo, and a market town keeps its own name,
-  on every sign, on F3, in `/cityinfo` and on the map.
+- **What it is called:** the real name. London is London, Tokyo is Tokyo, and a market town keeps its own name.
+  A big city's districts are named after the real places in them: drive from Watford through central London to Sutton, with the
+  name on the town boards, the building signs, F3 and the map, and London on the highway signs.
 - **What is built:** towers and civic buildings where the real place is a city centre, offices, shops and
   factories in dense town, low-rise and houses in the suburbs, farms beyond.
 - **Highways** join the cities as usual. In CityWorld 7.5 they bridge Terrarium's rivers and lakes at the water's

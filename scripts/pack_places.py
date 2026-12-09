@@ -4,13 +4,13 @@
 usage: pack_places.py <cities1000.txt> <out places.bin>
 
 Format (big-endian, read by PlaceNames.java): magic "CWPN", int version 1, int count, then per place:
-int latitude e5, int longitude e5, int population, byte rank (2 capital, 1 an admin seat, 0 other),
-short name length, name UTF-8. Kept: populated places (feature class P) but sections of a place (PPLX), historical,
-abandoned, destroyed or former capitals; a city named after one of its own quarters reads wrong.
+int latitude e5, int longitude e5, int population, byte rank (2 capital, 1 an admin seat, 0 other, -1 a section of a
+place: a neighbourhood, which names a district but never a city), short name length, name UTF-8. Kept: populated
+places (feature class P) but historical, abandoned, destroyed or former capitals.
 """
 import struct, sys
 src, out = sys.argv[1], sys.argv[2]
-SKIP = {'PPLX', 'PPLH', 'PPLQ', 'PPLW', 'PPLCH', 'PPLR'}
+SKIP = {'PPLH', 'PPLQ', 'PPLW', 'PPLCH', 'PPLR'}
 rows = []
 with open(src, encoding='utf-8') as f:
     for line in f:
@@ -20,7 +20,7 @@ with open(src, encoding='utf-8') as f:
         name = c[1].strip()
         if not name:
             continue
-        rank = 2 if c[7] == 'PPLC' else 1 if c[7].startswith('PPLA') else 0
+        rank = 2 if c[7] == 'PPLC' else 1 if c[7].startswith('PPLA') else -1 if c[7] == 'PPLX' else 0
         rows.append((round(float(c[4]) * 1e5), round(float(c[5]) * 1e5), int(c[14] or 0), rank, name))
 rows.sort(key=lambda r: (r[0], r[1]))
 with open(out, 'wb') as o:
