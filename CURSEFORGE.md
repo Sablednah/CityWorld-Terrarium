@@ -27,6 +27,8 @@ CityWorld places one city in each patch of land the size of its city spacing. Wi
 - **Where:** on the town's densest ground, so a capital's towers stand on its real centre and not its edge.
 - **How big:** as wide as the town and its suburbs. At Terrarium's higher zooms, a big city spreads across
   several districts and a market town is one.
+- **What it is called:** the real name. London is London, Tokyo is Tokyo, and a market town keeps its own name,
+  on every sign, on F3, in `/cityinfo` and on the map.
 - **What is built:** towers and civic buildings where the real place is a city centre, offices, shops and
   factories in dense town, low-rise and houses in the suburbs, farms beyond.
 - **Highways** join the cities as usual. In CityWorld 7.5 they bridge Terrarium's rivers and lakes at the water's
@@ -56,9 +58,10 @@ A world made before you added this add-on keeps its cities where they are.
 
 ## Data
 
-No downloads: the map of the world's settlements is in the jar (3 MB). It is the
-**Global Human Settlement Layer** (GHS-SMOD R2023A, 2025, 1 km), European Commission, Joint Research Centre,
-used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Thanks to intplex, Terrarium Expanded's
+No downloads: the map of the world's settlements and the place names are in the jar (6 MB). The settlements are the
+**Global Human Settlement Layer** (GHS-SMOD R2023A, 2025, 1 km), European Commission, Joint Research Centre; the
+names are **[GeoNames](https://www.geonames.org/)** (every place over 1,000 people). Both are used under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Thanks to intplex, Terrarium Expanded's
 author, for suggesting it.
 
 Source and issues: [GitHub](https://github.com/Sablednah/CityWorld-Terrarium). GPL-3.0.

@@ -10,6 +10,8 @@ this add-on, each spacing's city goes to its **biggest real town** instead:
 - **where** — on the town's densest ground (a real city's centre, not its edge);
 - **how big** — as wide as the town and its suburbs, so a capital at a high zoom is several districts across and
   a market town is one;
+- **what it is called** — the real place's name: the most populous town within the city's reach, so London's
+  city is London (not Westminster) on every sign, on F3, in `/cityinfo` and on the map;
 - **what is built** — towers and civic buildings where the real place is an urban centre, offices and shops in its
   dense parts, low-rise and houses where it thins to suburbs, farms beyond.
 
@@ -51,11 +53,11 @@ its cities where they were.
 
 ## Needs
 
-- CityWorld ReForged **7.5** or later (its `api.CitySettlements`, `api.CustomizeRows` and `api.LandPresets`).
+- CityWorld ReForged **7.5** or later (its `api.CitySettlements`, with `placeName`, `api.CustomizeRows` and `api.LandPresets`).
 - Terrarium Expanded, for there to be an Earth to read. Without it the add-on does nothing.
 - Minecraft 1.21.11 (NeoForge) and 1.21.1 (NeoForge) — where Terrarium Expanded is.
 
-No tiles are downloaded: the settlement map ships in the jar (3 MB for the whole world).
+No tiles are downloaded: the settlement map and the place names ship in the jar (6 MB for the whole world).
 
 ## Data and credits
 
@@ -68,6 +70,11 @@ Layer's Degree of Urbanisation grid:
 
 Used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The grid is reduced to six classes (none,
 village, suburb, outskirts, town, city) and repacked by `scripts/pack_settlements.py`; no other change.
+
+City names come from **[GeoNames](https://www.geonames.org/)**' `cities1000` (every populated place of 1,000 people
+or more), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Kept: each place's name, position,
+population and whether it is a capital or an administrative seat; left out: parts of a place, and historical,
+abandoned or destroyed places. Repacked by `scripts/pack_places.py`; no other change.
 
 Thanks to intplex, Terrarium Expanded's author, who suggested the dataset and opened Terrarium's integration API.
 
