@@ -93,6 +93,38 @@ final class EarthSettlements implements CitySettlements.SettlementMap {
         return found > 0 && found < LADDER.length ? LADDER[found] : Settlement.NONE;
     }
 
+    /** A city's reach for its name, at the least: a one-district city at a low zoom still finds its town. */
+    private static final int NAME_REACH_MIN = 48;
+
+    /**
+     * The real place a city is named after: the most populous one within the city's radius of its centre (GeoNames,
+     * {@link PlaceIndex}), so London's city is London and not Westminster.
+     */
+    @Override
+    public String placeName(int centreX, int centreZ, int radius) {
+        double reach = Math.max(NAME_REACH_MIN, radius);
+        double[] a = toGeo(centreX - reach, centreZ - reach), b = toGeo(centreX + reach, centreZ + reach);
+        if (a == null || b == null)
+            return null;
+        return PlaceIndex.get().best(Math.min(a[0], b[0]), Math.max(a[0], b[0]), Math.min(a[1], b[1]),
+                Math.max(a[1], b[1]), centreX, centreZ, reach, this::toBlock);
+    }
+
+    /** A block's latitude and longitude, or null off the map (clamped to it near the edge). */
+    private double[] toGeo(double blockX, double blockZ) {
+        double px = Math.max(0, Math.min(span - 1, blockX + half)), py = Math.max(0, Math.min(span - 1, blockZ + half));
+        return new double[] { Math.toDegrees(Math.atan(Math.sinh(Math.PI * (1 - 2 * py / span)))),
+                px / span * 360.0 - 180.0 };
+    }
+
+    /** Where a latitude and longitude fall in the world, in blocks ({x, z}). */
+    private double[] toBlock(double latitude, double longitude) {
+        double x = (longitude + 180.0) / 360.0 * span - half;
+        double phi = Math.toRadians(Math.max(-85.05, Math.min(85.05, latitude)));
+        double z = (0.5 - Math.log(Math.tan(Math.PI / 4 + phi / 2)) / (2 * Math.PI)) * span - half;
+        return new double[] { x, z };
+    }
+
     @Override
     public Settlement smallestCity() {
         return smallest;

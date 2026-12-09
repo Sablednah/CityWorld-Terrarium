@@ -10,7 +10,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="${mod_authors}"
-credits="Settlement data: GHS-SMOD R2023A, Global Human Settlement Layer, European Commission Joint Research Centre (CC BY 4.0). Terrarium Expanded by intplex."
+credits="Settlement data: GHS-SMOD R2023A, Global Human Settlement Layer, European Commission Joint Research Centre (CC BY 4.0). Place names: GeoNames, geonames.org (CC BY 4.0). Terrarium Expanded by intplex."
 description='''
 ${mod_description}
 '''
