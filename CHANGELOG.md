@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2026-12-09)
 
 - First release. On Terrarium Expanded's Earth, with CityWorld's land following it, each city spacing's city goes to
   its biggest real town: centred on the town's densest ground, sized to the town and its suburbs, and its districts
