@@ -11,7 +11,9 @@ this add-on, each spacing's city goes to its **biggest real town** instead:
 - **how big** — as wide as the town and its suburbs, so a capital at a high zoom is several districts across and
   a market town is one;
 - **what it is called** — the real place's name: the most populous town within the city's reach, so London's
-  city is London (not Westminster) on every sign, on F3, in `/cityinfo` and on the map;
+  city is London (not Westminster); and in a city of two districts across or more, each district takes the biggest
+  real place inside it, neighbourhoods included (Watford, Brent, Sutton), with the city's own name at its heart. Town boards, building signs, F3,
+  `/cityinfo` and the map show the district; highway signs show the city;
 - **what is built** — towers and civic buildings where the real place is an urban centre, offices and shops in its
   dense parts, low-rise and houses where it thins to suburbs, farms beyond.
 
@@ -73,8 +75,8 @@ village, suburb, outskirts, town, city) and repacked by `scripts/pack_settlement
 
 City names come from **[GeoNames](https://www.geonames.org/)**' `cities1000` (every populated place of 1,000 people
 or more), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Kept: each place's name, position,
-population and whether it is a capital or an administrative seat; left out: parts of a place, and historical,
-abandoned or destroyed places. Repacked by `scripts/pack_places.py`; no other change.
+population, whether it is a capital or an administrative seat, and whether it is part of a bigger place (those name
+districts, never cities); left out: historical, abandoned or destroyed places. Repacked by `scripts/pack_places.py`; no other change.
 
 Thanks to intplex, Terrarium Expanded's author, who suggested the dataset and opened Terrarium's integration API.
 

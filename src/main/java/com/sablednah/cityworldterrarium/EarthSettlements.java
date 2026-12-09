@@ -106,8 +106,25 @@ final class EarthSettlements implements CitySettlements.SettlementMap {
         double[] a = toGeo(centreX - reach, centreZ - reach), b = toGeo(centreX + reach, centreZ + reach);
         if (a == null || b == null)
             return null;
+        double reach2 = reach * reach;
         return PlaceIndex.get().best(Math.min(a[0], b[0]), Math.max(a[0], b[0]), Math.min(a[1], b[1]),
-                Math.max(a[1], b[1]), centreX, centreZ, reach, this::toBlock);
+                Math.max(a[1], b[1]), this::toBlock,
+                (x, z) -> (x - centreX) * (x - centreX) + (z - centreZ) * (z - centreZ) <= reach2, false, null);
+    }
+
+    /**
+     * A district's real name: the most populous place whose point lies in its square, neighbourhoods included
+     * (Brent, Salford), but not its city's own name; the square the city's own place lies in keeps the city's
+     * name (null). Each place lies in one square, so names one district.
+     */
+    @Override
+    public String districtName(int minX, int minZ, int maxX, int maxZ, String city) {
+        double[] a = toGeo(minX, minZ), b = toGeo(maxX + 1, maxZ + 1);
+        if (a == null || b == null)
+            return null;
+        return PlaceIndex.get().best(Math.min(a[0], b[0]), Math.max(a[0], b[0]), Math.min(a[1], b[1]),
+                Math.max(a[1], b[1]), this::toBlock, (x, z) -> x >= minX && x < maxX + 1 && z >= minZ && z < maxZ + 1,
+                true, city);
     }
 
     /** A block's latitude and longitude, or null off the map (clamped to it near the edge). */

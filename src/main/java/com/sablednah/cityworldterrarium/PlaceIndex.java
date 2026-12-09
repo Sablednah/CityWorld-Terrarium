@@ -16,7 +16,8 @@ final class PlaceIndex {
     private static final String RESOURCE = "/cityworld_terrarium/places.bin";
     private static volatile PlaceIndex loaded;
 
-    /** Every place, by index: position in 1e-5 degrees, population, rank (2 a capital, 1 an admin seat), name. */
+    /** Every place, by index: position in 1e-5 degrees, population, rank (2 a capital, 1 an admin seat, -1 a part of a
+     *  place), name. */
     private final int[] lat, lon, population;
     private final byte[] rank;
     private final String[] name;
@@ -92,14 +93,21 @@ final class PlaceIndex {
         double[] toBlock(double latitude, double longitude);
     }
 
+    /** Whether a place, at these world blocks, is one to consider. */
+    interface Within {
+        boolean test(double x, double z);
+    }
+
     /**
-     * The name of the place that best stands for a city: the most populous within {@code reach} blocks of its centre
-     * (a capital or an administrative seat breaking a tie), or null for none. The box searched is the given degrees.
+     * The name of the place that best stands for an area: the most populous of those inside it (a capital or an
+     * administrative seat breaking a tie), or null for none. Only places within the given degrees are looked at;
+     * {@code sections}: a part of a place (a neighbourhood) may answer, as for a district but never a city;
+     * {@code except}: a name that may not (the city's own, for its districts); and where that place itself lies
+     * inside, nothing answers: the city's own heart is called by the city's name.
      */
-    String best(double latMin, double latMax, double lonMin, double lonMax, double centreX, double centreZ, double reach,
-            Projection projection) {
+    String best(double latMin, double latMax, double lonMin, double lonMax, Projection projection, Within within,
+            boolean sections, String except) {
         int best = -1;
-        double reach2 = reach * reach;
         for (int la = (int) Math.floor(latMin); la <= (int) Math.floor(latMax); la++)
             for (int lo = (int) Math.floor(lonMin); lo <= (int) Math.floor(lonMax); lo++) {
                 if (la < -90 || la > 89 || lo < -180 || lo > 179)
@@ -108,10 +116,16 @@ final class PlaceIndex {
                 if (here == null)
                     continue;
                 for (int i : here) {
-                    double[] at = projection.toBlock(lat[i] / 1e5, lon[i] / 1e5);
-                    double dx = at[0] - centreX, dz = at[1] - centreZ;
-                    if (dx * dx + dz * dz > reach2)
+                    if (!sections && rank[i] < 0)
                         continue;
+                    double[] at = projection.toBlock(lat[i] / 1e5, lon[i] / 1e5);
+                    if (!within.test(at[0], at[1]))
+                        continue;
+                    if (except != null && name[i].equalsIgnoreCase(except)) {
+                        if (rank[i] >= 0)
+                            return null; // the city itself stands here
+                        continue;
+                    }
                     if (best < 0 || better(i, best))
                         best = i;
                 }
