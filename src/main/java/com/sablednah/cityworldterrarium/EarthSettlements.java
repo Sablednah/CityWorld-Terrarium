@@ -93,23 +93,27 @@ final class EarthSettlements implements CitySettlements.SettlementMap {
         return found > 0 && found < LADDER.length ? LADDER[found] : Settlement.NONE;
     }
 
-    /** A city's reach for its name, at the least: a one-district city at a low zoom still finds its town. */
+    /** A city's radius for its name, at the least: a one-district city at a low zoom still finds its town. */
     private static final int NAME_REACH_MIN = 48;
 
     /**
-     * The real place a city is named after: the most populous one within the city's radius of its centre (GeoNames,
-     * {@link PlaceIndex}), so London's city is London and not Westminster.
+     * The real place a city is named after: of the places within twice the city's radius of its centre (GeoNames,
+     * {@link PlaceIndex}), the one whose population counts most, a place counting less the farther out it is
+     * (population / (1 + (distance / radius)^2)): London's city is London and not Westminster, and a town whose
+     * listed point is off the densest ground CityWorld centred it on still names it (Gainsborough, 83 blocks out at
+     * zoom 12, read "Canal Street" when only the radius was searched).
      */
     @Override
     public String placeName(int centreX, int centreZ, int radius) {
-        double reach = Math.max(NAME_REACH_MIN, radius);
+        double r = Math.max(NAME_REACH_MIN, radius), reach = 2 * r;
         double[] a = toGeo(centreX - reach, centreZ - reach), b = toGeo(centreX + reach, centreZ + reach);
         if (a == null || b == null)
             return null;
-        double reach2 = reach * reach;
         return PlaceIndex.get().best(Math.min(a[0], b[0]), Math.max(a[0], b[0]), Math.min(a[1], b[1]),
-                Math.max(a[1], b[1]), this::toBlock,
-                (x, z) -> (x - centreX) * (x - centreX) + (z - centreZ) * (z - centreZ) <= reach2, false, null);
+                Math.max(a[1], b[1]), this::toBlock, (x, z) -> {
+                    double d2 = ((x - centreX) * (x - centreX) + (z - centreZ) * (z - centreZ)) / (r * r);
+                    return d2 > 4 ? 0 : 1 / (1 + d2);
+                }, false, null);
     }
 
     /**
@@ -123,8 +127,8 @@ final class EarthSettlements implements CitySettlements.SettlementMap {
         if (a == null || b == null)
             return null;
         return PlaceIndex.get().best(Math.min(a[0], b[0]), Math.max(a[0], b[0]), Math.min(a[1], b[1]),
-                Math.max(a[1], b[1]), this::toBlock, (x, z) -> x >= minX && x < maxX + 1 && z >= minZ && z < maxZ + 1,
-                true, city);
+                Math.max(a[1], b[1]), this::toBlock,
+                (x, z) -> x >= minX && x < maxX + 1 && z >= minZ && z < maxZ + 1 ? 1 : 0, true, city);
     }
 
     /** A block's latitude and longitude, or null off the map (clamped to it near the edge). */
