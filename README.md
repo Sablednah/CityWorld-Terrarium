@@ -18,7 +18,7 @@ spacing's next town is tried.
 
 ## Settings
 
-One row on CityWorld's Customize screen, under **Real-world places (Terrarium)** (active when the land follows
+Three rows on CityWorld's Customize screen, under **Real-world places (Terrarium)** (active when the land follows
 Terrarium's Earth):
 
 | Real towns | |
@@ -28,13 +28,30 @@ Terrarium's Earth):
 | Big cities only | urban centres only |
 | Off | cities are placed as CityWorld places them |
 
-In a world's settings JSON it is `"addons": {"cityworld_terrarium": {"cities": "towns"}}` (`villages`, `cities`,
-`off`). A new world with no such entry (made on a server, say) gets `towns`; a world made before this add-on keeps
+| Zoom | metres a block at the equator |
+|---|---|
+| 8 (Terrarium's own default) | 611 — a real city is a few dozen blocks, most are one district |
+| 9 | 306 |
+| **10** (a new world on this screen) | 153 — a big city spreads over several districts |
+| 11 | 76 |
+| 12 | 38 |
+
+**Spawn**: Terrarium's own point (by Lake Victoria, the default) or one of London, New York, Tokyo, Paris, Berlin, Moscow, Cairo, Cape Town, Sydney, Rio de Janeiro, San Francisco, Mumbai and Singapore.
+
+Terrarium has its own screen for zoom and spawn, but a CityWorld world borrows Terrarium's Earth preset as it ships
+(zoom 8), so that screen never sees it. These two rows set them instead, through CityWorld's `api.LandPresets`.
+Above zoom 8 Terrarium downloads its map tiles as you explore, so new land takes a moment longer to appear.
+
+In a world's settings JSON:
+`"addons": {"cityworld_terrarium": {"cities": "towns", "zoom": "10", "spawn": "london"}}` — `cities`: `towns`,
+`villages`, `cities`, `off`; `zoom`: `8`–`12` or `preset`; `spawn`: `preset`, `london`, `new_york`, `tokyo`, `paris`,
+`berlin`, `moscow`, `cairo`, `cape_town`, `sydney`, `rio`, `san_francisco`, `mumbai`, `singapore`. A new world with no
+such entry (made on a server, say) gets `towns` at the preset's zoom and spawn; a world made before this add-on keeps
 its cities where they were.
 
 ## Needs
 
-- CityWorld ReForged **7.5** or later (its `api.CitySettlements` and `api.CustomizeRows`).
+- CityWorld ReForged **7.5** or later (its `api.CitySettlements`, `api.CustomizeRows` and `api.LandPresets`).
 - Terrarium Expanded, for there to be an Earth to read. Without it the add-on does nothing.
 - Minecraft 1.21.11 (NeoForge) and 1.21.1 (NeoForge) — where Terrarium Expanded is.
 
