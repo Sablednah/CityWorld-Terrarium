@@ -3,6 +3,8 @@
 An add-on for [CityWorld ReForged](https://github.com/Sablednah/CityWorld-ReForged) that puts CityWorld's cities
 where the real world's are, on [Terrarium Expanded](https://github.com/intplex/terrarium-expanded)'s Earth.
 
+![England and Wales on JourneyMap: London, Birmingham, Manchester and Leeds as cities, towns between, highways joining them](screenshots/england-and-wales-on-the-map.jpg)
+
 With CityWorld's **vanilla-land** mode following Terrarium's Earth (Customize → Land: Vanilla, cities apart; Terrain from:
 Terrarium Expanded's Earth), CityWorld normally rolls one city per city spacing wherever the ground suits it. With
 this add-on, each spacing's city goes to its **biggest real town** instead:
