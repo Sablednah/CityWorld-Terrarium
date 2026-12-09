@@ -13,9 +13,11 @@ the file for your version.
 1. On the Create World screen pick a CityWorld world type (Modern, Apocalypse, Classic, Destroyed or Sparse) and press
    **Customize**.
 2. Set **Land** to **Vanilla, cities apart**, and **Terrain from** to Terrarium Expanded's Earth.
-3. Under **Real-world places (Terrarium)**, pick which places become cities with **Real towns**.
+3. Under **Real-world places (Terrarium)**, pick which places become cities with **Real towns**, Terrarium's
+   **Zoom**, and where you **Spawn**.
 
-That is all. On a server, a new Terrarium world with CityWorld gets "Cities and towns" without any setting.
+That is all. On a server, a new Terrarium world with CityWorld gets "Cities and towns" at Terrarium's own zoom and
+spawn without any setting.
 
 ## What it does
 
@@ -39,6 +41,16 @@ town gets the city instead.
 | Down to villages | villages too, where a patch has nothing bigger |
 | Big cities only | city centres only |
 | Off | CityWorld places its cities as usual |
+
+**Zoom** is how much of the real world one block is: 611 m at the equator at 8 (Terrarium's own default), half
+that at each step up, to 38 m at 12. A new world on the Customize screen starts at **10** (153 m), where London,
+Paris or Tokyo spread over several districts and more of each country's towns get a city of their own. At 8 a real
+city is only a few dozen blocks across. Above 8 Terrarium downloads its map tiles as you explore, so new land takes a
+moment longer to appear.
+
+**Spawn**: Terrarium's own point, by Lake Victoria, or start in London, New York, Tokyo, Paris, Berlin, Moscow, Cairo, Cape Town, Sydney, Rio de Janeiro, San Francisco, Mumbai and Singapore.
+
+Terrarium has its own screen for these, but a CityWorld world never reaches it; these rows set them instead.
 
 A world made before you added this add-on keeps its cities where they are.
 

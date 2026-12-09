@@ -8,14 +8,16 @@ import com.mojang.logging.LogUtils;
 
 import me.daddychurchill.CityWorld.api.CitySettlements;
 import me.daddychurchill.CityWorld.api.CustomizeRows;
+import me.daddychurchill.CityWorld.api.LandPresets;
 import net.minecraft.network.chat.Component;
 import net.neoforged.fml.common.Mod;
 
 /**
  * CityWorld: Terrarium — CityWorld's vanilla-land cities on Terrarium Expanded's Earth at the real world's towns.
- * Two hooks, both CityWorld's public API: a settlement map ({@link EarthSettlements}, through
- * {@code api.CitySettlements}) and a row on the Customize screen ({@code api.CustomizeRows}) that writes the
- * {@code cities} setting into the world it makes.
+ * Three hooks, all CityWorld's public API: a settlement map ({@link EarthSettlements}, through
+ * {@code api.CitySettlements}); rows on the Customize screen ({@code api.CustomizeRows}) that write the {@code cities},
+ * {@code zoom} and {@code spawn} settings into the world it makes; and the Earth preset adjusted to those
+ * ({@link EarthPreset}, through {@code api.LandPresets}).
  */
 @Mod(CityWorldTerrarium.MOD_ID)
 public final class CityWorldTerrarium {
@@ -25,6 +27,7 @@ public final class CityWorldTerrarium {
 
     public CityWorldTerrarium() {
         CitySettlements.register(EarthSettlements::forLand);
+        LandPresets.register(MOD_ID, EarthPreset::adjust);
         CustomizeRows.register(new CustomizeRows.Group(MOD_ID, Component.literal("Real-world places (Terrarium)"),
                 List.of(new CustomizeRows.Row("cities", Component.literal("Real towns"), List.of(
                         new CustomizeRows.Choice(EarthSettlements.Pick.TOWNS.key(), Component.literal("Cities and towns")),
@@ -36,7 +39,8 @@ public final class CityWorldTerrarium {
                                 + "place becomes its city, sized by how far it spreads, with towers where the real "
                                 + "city's centre is and houses in its suburbs. \"Cities and towns\": dense towns and "
                                 + "up; \"Down to villages\": a village too, where a spacing has nothing bigger; "
-                                + "\"Big cities only\": urban centres. Off: cities are placed as usual."))),
+                                + "\"Big cities only\": urban centres. Off: cities are placed as usual.")),
+                        EarthPreset.zoomRow(), EarthPreset.spawnRow()),
                 shown -> shown.vanillaLand() && shown.packPreset().startsWith("terrarium_expanded:")));
         LOGGER.info("CityWorld: Terrarium loaded");
     }
