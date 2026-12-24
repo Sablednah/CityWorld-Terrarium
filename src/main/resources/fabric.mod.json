@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": ["Sablednah"],
+  "contributors": ["Settlement data: GHS-SMOD R2023A, Global Human Settlement Layer, European Commission Joint Research Centre (CC BY 4.0)", "Place names: GeoNames, geonames.org (CC BY 4.0)", "Terrarium Expanded by intplex"],
+  "contact": { "homepage": "https://www.curseforge.com/minecraft/mc-mods/cityworld-terrarium-compat", "sources": "https://github.com/Sablednah/CityWorld-Terrarium", "issues": "https://github.com/Sablednah/CityWorld-Terrarium/issues" },
+  "license": "${mod_license}",
+  "environment": "*",
+  "entrypoints": { "main": ["com.sablednah.cityworldterrarium.CityWorldTerrarium"] },
+  "depends": { "fabricloader": ">=0.16", "minecraft": "${fabric_minecraft_version_range}", "java": ">=21", "cityworld": "${fabric_cityworld_version_range}" },
+  "suggests": { "terrarium_expanded": "*" }
+}
