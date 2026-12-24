@@ -9,8 +9,8 @@ import com.mojang.logging.LogUtils;
 import me.daddychurchill.CityWorld.api.CitySettlements;
 import me.daddychurchill.CityWorld.api.CustomizeRows;
 import me.daddychurchill.CityWorld.api.LandPresets;
+import net.fabricmc.api.ModInitializer;
 import net.minecraft.network.chat.Component;
-import net.neoforged.fml.common.Mod;
 
 /**
  * CityWorld: Terrarium — CityWorld's vanilla-land cities on Terrarium Expanded's Earth at the real world's towns.
@@ -19,13 +19,13 @@ import net.neoforged.fml.common.Mod;
  * {@code zoom} and {@code spawn} settings into the world it makes; and the Earth preset adjusted to those
  * ({@link EarthPreset}, through {@code api.LandPresets}).
  */
-@Mod(CityWorldTerrarium.MOD_ID)
-public final class CityWorldTerrarium {
+public final class CityWorldTerrarium implements ModInitializer {
 
     public static final String MOD_ID = "cityworld_terrarium";
     static final Logger LOGGER = LogUtils.getLogger();
 
-    public CityWorldTerrarium() {
+    @Override
+    public void onInitialize() {
         CitySettlements.register(EarthSettlements::forLand);
         LandPresets.register(MOD_ID, EarthPreset::adjust);
         CustomizeRows.register(new CustomizeRows.Group(MOD_ID, Component.literal("Real-world places (Terrarium)"),
