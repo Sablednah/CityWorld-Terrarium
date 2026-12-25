@@ -11,6 +11,12 @@ GPL-3); the bundled data is CC BY 4.0 and must stay credited (README, mods.toml 
 | Needs | CityWorld 7.5+ (`api.CitySettlements`, `api.CustomizeRows`, settings `addons`); Terrarium optional |
 | CurseForge | project **1862339**, slug `cityworld-terrarium-compat` (owner made it 2026-12-08; the first slug looped in a redirect). Upload: `.github/workflows/curseforge.yml` on a GitHub release (secret `CURSEFORGE_TOKEN`, variable `CURSEFORGE_PROJECT_ID`), `scripts/curseforge-upload.sh` (CityWorld ReForged + Terrarium Expanded `terrarium-expanded`, 1523154, both required on CF). Page text: `CURSEFORGE.md` |
 
+**Released:** 1.0.0 (2026-12-09, two NeoForge jars); **1.1.0** (2026-12-25): tag `v1.1.0` (`82200da` on `main`),
+CurseForge files 10589948, 10589949, 10589951 and 10589952 (four: NeoForge and Fabric on 1.21.1 and 1.21.11), the
+first Fabric jars. The NeoForge jars' classes are byte for byte 1.0.0's (rebuilt against CityWorld 8.0.0). After a
+release: `gh workflow run announce.yml -R Sablednah/release-announcer -f repo=Sablednah/CityWorld-Terrarium -f
+tag=<tag> -f dry_run=false`.
+
 ## How it works
 
 - `SettlementGrid` reads `src/main/resources/cityworld_terrarium/settlements.bin`: GHS-SMOD R2023A (E2025, 1 km,
