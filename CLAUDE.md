@@ -7,7 +7,7 @@ GPL-3); the bundled data is CC BY 4.0 and must stay credited (README, mods.toml 
 | | |
 |---|---|
 | Mod id | `cityworld_terrarium`, package `com.sablednah.cityworldterrarium` |
-| Lines | `main` = 1.21.11, `mc1.21.1` = 1.21.1 — where Terrarium Expanded exists (NeoForge, Java 21) |
+| Lines | `main` = 1.21.11, `mc1.21.1` = 1.21.1 — where Terrarium Expanded exists (NeoForge, Java 21); since 1.1.0 `mc1.21.11-fabric` and `mc1.21.1-fabric` too (worktrees in `../CityWorld-Terrarium-worktrees`) |
 | Needs | CityWorld 7.5+ (`api.CitySettlements`, `api.CustomizeRows`, settings `addons`); Terrarium optional |
 | CurseForge | project **1862339**, slug `cityworld-terrarium-compat` (owner made it 2026-12-08; the first slug looped in a redirect). Upload: `.github/workflows/curseforge.yml` on a GitHub release (secret `CURSEFORGE_TOKEN`, variable `CURSEFORGE_PROJECT_ID`), `scripts/curseforge-upload.sh` (CityWorld ReForged + Terrarium Expanded `terrarium-expanded`, 1523154, both required on CF). Page text: `CURSEFORGE.md` |
 
@@ -27,6 +27,19 @@ GPL-3); the bundled data is CC BY 4.0 and must stay credited (README, mods.toml 
 
 All planning (which town, how big, districts) is CityWorld's: `CitySites.findTowns` / `judgeBySettlements` and
 `ShapeProvider_Vanilla.settledContext`. Change behaviour there, not here.
+
+## Fabric lines (since 1.1.0)
+
+Loom with Mojang mappings, a `ModInitializer`, `fabric.mod.json`; the same nine classes otherwise, and no Fabric API
+of its own. Needs CityWorld 7.7.1+ (its first Fabric release). Jar `cityworld_terrarium-<v>+mc<mc>-fabric.jar`; the
+upload script reads the loader from that suffix. Test with `scripts/prodserver.sh "<java -D opts>" "<log marker>"
+[seconds]` there: a PRODUCTION Fabric server with CityWorld, Terrarium Expanded and Architectury (Modrinth ids in
+`gradle.properties`), in `run-mc<v>-fabric/` (gitignored; its `world/datapacks/earth` is CityWorld's
+`run/terrarium-z8/datapacks/earth`, and the script keeps the datapacks when it wipes the world).
+
+**The spawn on Fabric is CityWorld's part**: Terrarium Expanded's own listener puts a new world's spawn at block
+0, 0, and CityWorld moves it to the preset's point when the server has started. CityWorld 8.0.0's Fabric jars do not
+(the hook is on its `mc1.21.1-fabric` and `mc1.21.11-fabric` branches, unreleased as of 2026-12-25).
 
 ## Build and test
 

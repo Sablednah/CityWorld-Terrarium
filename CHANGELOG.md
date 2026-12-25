@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 (2026-12-25)
+
+- **Fabric versions**, for Minecraft 1.21.11 and 1.21.1: four jars now, one for NeoForge and one for Fabric on each
+  (a Fabric jar says so in its name, `+mc1.21.11-fabric`). The same real towns, sizes, districts, names and Customize
+  rows. On Fabric it needs CityWorld 7.7.1 or later (its first Fabric release) and Terrarium Expanded's Fabric build.
+- On Fabric with CityWorld 8.0.0, a new Earth world's spawn stays at block 0, 0 (open sea in the Gulf of Guinea)
+  whatever the **Spawn** row says: moving it is CityWorld's part, and its 8.0.0 Fabric jars do not do it yet. `/tp`
+  to a city meanwhile; the cities themselves are where they should be.
+- Nothing changes on NeoForge; those jars are rebuilt against CityWorld 8.0.0.
+
 ## 1.0.0 (2026-12-09)
 
 - First release. On Terrarium Expanded's Earth, with CityWorld's land following it, each city spacing's city goes to

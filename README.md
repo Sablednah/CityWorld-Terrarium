@@ -57,9 +57,11 @@ its cities where they were.
 
 ## Needs
 
-- CityWorld ReForged **7.5** or later (its `api.CitySettlements`, with `placeName`, `api.CustomizeRows` and `api.LandPresets`).
+- CityWorld ReForged **7.5** or later (its `api.CitySettlements`, with `placeName`, `api.CustomizeRows` and `api.LandPresets`);
+  on Fabric **7.7.1** or later, CityWorld's first Fabric release.
 - Terrarium Expanded, for there to be an Earth to read. Without it the add-on does nothing.
-- Minecraft 1.21.11 (NeoForge) and 1.21.1 (NeoForge) — where Terrarium Expanded is.
+- Minecraft 1.21.11 and 1.21.1, on NeoForge or Fabric — where Terrarium Expanded is. A Fabric jar says so in its
+  name (`+mc1.21.11-fabric`), and each loader has a branch of its own (`main`, `mc1.21.11-fabric`).
 
 No tiles are downloaded: the settlement map and the place names ship in the jar (6 MB for the whole world).
 

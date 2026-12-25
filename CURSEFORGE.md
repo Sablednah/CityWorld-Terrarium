@@ -5,8 +5,8 @@
 [Terrarium Expanded](https://www.curseforge.com/minecraft/mc-mods/terrarium-expanded)'s Earth: CityWorld's cities
 go where the real towns are, as big as they really are, with the towers where the real city centre is.
 
-**Needs CityWorld ReForged 7.5 or newer and Terrarium Expanded.** For Minecraft 1.21.11 and 1.21.1 on NeoForge: pick
-the file for your version.
+**Needs CityWorld ReForged 7.5 or newer and Terrarium Expanded.** For Minecraft 1.21.11 and 1.21.1, on **NeoForge**
+and on **Fabric** (CityWorld 7.7.1 or newer there): pick the file for your version and loader.
 
 ## Setting it up
 

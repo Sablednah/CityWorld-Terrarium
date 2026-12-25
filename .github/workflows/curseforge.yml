@@ -1,7 +1,8 @@
 name: Publish to CurseForge
 
 # Publishing a GitHub release publishes to CurseForge too. Every jar attached to the release is
-# uploaded, with the Minecraft version read from its filename (cityworld_terrarium-1.0.0+mc1.21.11.jar) and the
+# uploaded, with the Minecraft version read from its filename (cityworld_terrarium-1.0.0+mc1.21.11.jar; a Fabric
+# jar's +mc1.21.11-fabric gives "1.21.11-fabric", which the upload script splits into version and loader) and the
 # release body used as the changelog.
 #
 # Setup, once:
